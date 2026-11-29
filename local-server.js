@@ -2,7 +2,6 @@ import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { errorPages } from './src/js/site-content.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || 'localhost';
@@ -13,7 +12,6 @@ const routes = new Map([
   ['/', '/index.html'],
   ['/project', '/pages/projects.html']
 ]);
-const errorCodes = new Set(Object.keys(errorPages));
 
 const contentTypes = new Map([
   ['.html', 'text/html; charset=utf-8'],
@@ -33,11 +31,6 @@ const contentTypes = new Map([
 
 function getFilePath(requestPath) {
   const routePath = routes.get(requestPath);
-
-  if (!routePath && path.extname(requestPath).toLowerCase() === '.html') {
-    return null;
-  }
-
   const filePathValue = routePath || requestPath;
   const relativePath = filePathValue.replace(/^[/\\]+/, '');
   const filePath = path.resolve(SRC_DIR, relativePath);
@@ -57,13 +50,12 @@ function sendText(response, statusCode, message) {
 }
 
 async function sendErrorPage(response, statusCode, requestMethod) {
-  const templatePath = path.join(SRC_DIR, 'pages/error.html');
-  const template = await fs.readFile(templatePath, 'utf8');
-  const page = template.replaceAll('__ERROR_CODE__', String(statusCode));
+  const errorPage = statusCode >= 500 ? '500.html' : '404.html';
+  const page = await fs.readFile(path.join(SRC_DIR, errorPage));
 
   response.writeHead(statusCode, {
     'Content-Type': 'text/html; charset=utf-8',
-    'Content-Length': Buffer.byteLength(page)
+    'Content-Length': page.byteLength
   });
 
   if (requestMethod === 'HEAD') {
@@ -84,24 +76,7 @@ async function handleRequest(request, response) {
   try {
     requestPath = new URL(request.url, `http://${request.headers.host || 'localhost'}`).pathname;
   } catch {
-    await sendErrorPage(response, 400, request.method);
-    return;
-  }
-
-  const errorRouteMatch = requestPath.match(/^\/error-(\d+)$/);
-  if (errorRouteMatch) {
-    const errorCode = errorRouteMatch[1];
-    if (!errorCodes.has(errorCode)) {
-      await sendErrorPage(response, 404, request.method);
-      return;
-    }
-
-    await sendErrorPage(response, Number(errorCode), request.method);
-    return;
-  }
-
-  if (!routes.has(requestPath) && path.extname(requestPath).toLowerCase() === '.html') {
-    sendText(response, 404, 'Not Found');
+    await sendErrorPage(response, 404, request.method);
     return;
   }
 
@@ -109,12 +84,12 @@ async function handleRequest(request, response) {
   try {
     filePath = getFilePath(decodeURIComponent(requestPath));
   } catch {
-    await sendErrorPage(response, 400, request.method);
+    await sendErrorPage(response, 404, request.method);
     return;
   }
 
   if (!filePath) {
-    await sendErrorPage(response, 403, request.method);
+    await sendErrorPage(response, 404, request.method);
     return;
   }
 

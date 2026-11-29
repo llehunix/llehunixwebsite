@@ -63,34 +63,6 @@ export const projectsTranslations = {
 };
 
 export const errorPages = {
-    400: {
-        en: {
-            error_title: "Bad Request.",
-            error_desc: "Oops! The request could not be understood by the server. Please check the URL or try again.",
-            back_home: "Back to Home",
-            footer_text: "I build stuff."
-        },
-        fr: {
-            error_title: "Requête incorrecte.",
-            error_desc: "Oups ! Le serveur n'a pas pu comprendre la requête. Veuillez vérifier l'URL ou réessayer.",
-            back_home: "Retour à l'accueil",
-            footer_text: "Je construis des trucs."
-        }
-    },
-    403: {
-        en: {
-            error_title: "Access Forbidden.",
-            error_desc: "You don't have permission to access this resource. Please contact the administrator if you think this is a mistake.",
-            back_home: "Back to Home",
-            footer_text: "I build stuff."
-        },
-        fr: {
-            error_title: "Accès interdit.",
-            error_desc: "Vous n'avez pas la permission d'accéder à cette ressource. Veuillez contacter l'administrateur si vous pensez qu'il s'agit d'une erreur.",
-            back_home: "Retour à l'accueil",
-            footer_text: "Je construis des trucs."
-        }
-    },
     404: {
         en: {
             error_title: "Page not found.",
