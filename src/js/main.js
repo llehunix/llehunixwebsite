@@ -3,11 +3,13 @@ import { initLoader } from './components/loader.js';
 const pageModules = {
   'home-page': './home.js',
   'projects-page': './projects.js',
+  'awaiting-projects-page': './awaiting-projects.js',
   'error-page': './error.js'
 };
 
 if (document.body.classList.contains('home-page')
-  || document.body.classList.contains('projects-page')) {
+  || document.body.classList.contains('projects-page')
+  || document.body.classList.contains('awaiting-projects-page')) {
   initLoader();
 }
 

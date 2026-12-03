@@ -62,6 +62,31 @@ export const projectsTranslations = {
     }
 };
 
+export const awaitingProjectsTranslations = {
+    en: {
+        nav_about: "About", nav_projects: "Projects", nav_contact: "Contact",
+        menu_btn: "Menu",
+        page_title: "Projects<br><span>in progress.</span>",
+        page_subtitle: "A thoughtful selection is currently taking shape.",
+        back_home: "Back to Home",
+        awaiting_title: "New projects<br>are on the way.",
+        awaiting_description: "I am currently shaping projects I will be proud to share here. In the meantime, feel free to get in touch.",
+        contact_cta: "Start a conversation",
+        footer_text: "I build stuff."
+    },
+    fr: {
+        nav_about: "À propos", nav_projects: "Réalisations", nav_contact: "Contact",
+        menu_btn: "Menu",
+        page_title: "Projets<br><span>en cours.</span>",
+        page_subtitle: "Une sélection réfléchie est en préparation.",
+        back_home: "Retour à l'accueil",
+        awaiting_title: "De nouveaux projets<br>arrivent bientôt.",
+        awaiting_description: "Je prépare actuellement des projets que je serai fier de partager ici. En attendant, n'hésitez pas à me contacter.",
+        contact_cta: "Démarrer une conversation",
+        footer_text: "Je construis des trucs."
+    }
+};
+
 export const errorPages = {
     404: {
         en: {

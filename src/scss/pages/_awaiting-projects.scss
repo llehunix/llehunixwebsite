@@ -1,0 +1,77 @@
+@use '../abstracts/variables' as *;
+
+.awaiting-projects-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .header__nav-wrapper {
+    position: relative;
+    z-index: 50;
+  }
+
+  .header__nav a.active {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  .header__menu-btn {
+    z-index: 60;
+  }
+
+  .footer {
+    border-top: 1px solid color(border);
+  }
+}
+
+.awaiting-projects {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid color(border);
+
+  &__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 52rem;
+    padding: space(xl) 0;
+  }
+
+  &__title {
+    max-width: 48rem;
+    margin-bottom: space(md);
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    font-family: $font-heading;
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+
+  &__description {
+    max-width: 34rem;
+    margin-bottom: space(lg);
+    color: color(text-muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+  }
+
+}
+
+@media (max-width: 700px) {
+  .awaiting-projects {
+    min-height: 27rem;
+    padding: space(lg) space(sm);
+
+    &__content {
+      padding: space(xl) 0 space(lg);
+    }
+
+  }
+}

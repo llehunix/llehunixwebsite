@@ -10,7 +10,8 @@ const SRC_DIR = path.join(ROOT_DIR, 'src');
 
 const routes = new Map([
   ['/', '/index.html'],
-  ['/project', '/pages/projects.html']
+  ['/project', '/pages/awaiting-projects.html'],
+  ['/project/', '/pages/awaiting-projects.html']
 ]);
 
 const contentTypes = new Map([

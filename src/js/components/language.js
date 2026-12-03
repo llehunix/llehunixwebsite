@@ -7,7 +7,7 @@ export function applyTranslations(translations, language) {
             return;
         }
 
-        if (key === 'title' || key === 'page_title') {
+        if (key === 'title' || key === 'page_title' || key === 'awaiting_title') {
             element.innerHTML = value;
         } else {
             element.textContent = value;

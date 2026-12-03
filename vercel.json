@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/project",
-      "destination": "/pages/projects.html"
+      "destination": "/pages/awaiting-projects.html"
     },
     {
       "source": "/project/",
-      "destination": "/pages/projects.html"
+      "destination": "/pages/awaiting-projects.html"
     }
   ]
 }

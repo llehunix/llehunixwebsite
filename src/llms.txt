@@ -44,7 +44,7 @@ LaGrace Lehuni focuses on clean and efficient code, scalable solutions that meet
 ## Pages
 
 - Portfolio homepage: https://llehunix.vercel.app/
-- Projects: https://llehunix.vercel.app/project
+- Project updates: https://llehunix.vercel.app/project
 
 ## Profiles
 

@@ -15,12 +15,14 @@
   }
 
   body.home-page > *:not(#loader),
-  body.projects-page > *:not(#loader) {
+  body.projects-page > *:not(#loader),
+  body.awaiting-projects-page > *:not(#loader) {
     visibility: hidden;
   }
 
   body.home-page.page-content-ready > *:not(#loader),
-  body.projects-page.page-content-ready > *:not(#loader) {
+  body.projects-page.page-content-ready > *:not(#loader),
+  body.awaiting-projects-page.page-content-ready > *:not(#loader) {
     visibility: visible;
   }
 
